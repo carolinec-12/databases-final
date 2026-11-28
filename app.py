@@ -10,9 +10,9 @@ st.caption(
 )
 
 # The raw CSVs live in the repo's data/ folder.
-PACKAGES = "data/packages.csv"
-ATTEMPTS = "data/delivery_attempts.csv"
-CUSTOMERS = "data/customers.csv"
+PACKAGES = "packages.csv"
+ATTEMPTS = "delivery_attempts.csv"
+CUSTOMERS = "customers.csv"
 
 
 @st.cache_data
