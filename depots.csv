@@ -1,0 +1,7 @@
+depot_id,depot_name,city,state,zip,latitude,longitude,daily_capacity_packages
+D01,DC Northeast Hub,Washington,DC,20002,38.904,-76.993,900
+D02,Arlington Crystal City,Arlington,VA,22202,38.857,-77.049,850
+D03,Alexandria Eisenhower,Alexandria,VA,22304,38.801,-77.069,900
+D04,Silver Spring Station,Silver Spring,MD,20910,38.9907,-77.0261,800
+D05,Tysons Fairfax Center,Vienna,VA,22182,38.9187,-77.2311,950
+D06,Hyattsville PG Hub,Hyattsville,MD,20781,38.9559,-76.9455,850
