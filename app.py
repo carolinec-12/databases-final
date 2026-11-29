@@ -3,10 +3,9 @@ import pandas as pd
 import streamlit as st
 
 st.set_page_config(page_title="Group 8 - Last-Mile Delivery Dashboard", layout="wide")
-st.title("Last-Mile Delivery: where deliveries fail and who spends")
+st.title("Last-Mile Delivery: Where Deliveries Fail and Who Spends")
 st.caption(
-    "Simulated data (OPAN 3257 Track D dataset). Every number below comes from a "
-    "query in our Colab notebook, run here with DuckDB over the raw CSV files."
+    "Citation: OPAN 3257 Track D synthetic last-mile delivery dataset (Mar 2026), generated for Georgetown University, McDonough School of Business, Course provided; not real operational data."
 )
 
 # The raw CSVs live in the repo's data/ folder.
@@ -41,9 +40,9 @@ avg_spend = run(f"""
 total_packages = run(f"SELECT COUNT(*) AS n FROM '{PACKAGES}'")["n"].iloc[0]
 
 c1, c2, c3 = st.columns(3)
-c1.metric("Total failure rate (first attempts)", f"{failure_rate:.2f}%")
-c2.metric("Average customer spend", f"${avg_spend:,.2f}")
-c3.metric("Total packages listed", f"{int(total_packages):,}")
+c1.metric("Total Packages Listed", f"{int(total_packages):,}")
+c2.metric("Total First-Attempt Failure Rate", f"{failure_rate:.2f}%")
+c3.metric("Average Customer Spend", f"${avg_spend:,.2f}")
 
 # ---------- query 2.2: redelivery rate by service level ----------
 redelivery = run(f"""
@@ -103,13 +102,13 @@ clv = run(f"""
 # ---------- charts ----------
 left, right = st.columns(2)
 with left:
-    st.subheader("Packages needing 2+ delivery attempts, by service level")
+    st.subheader("Packages Needing 2+ Delivery Attempts, by Service Level (%)")
     st.bar_chart(redelivery, x="service_level", y="redelivery_pct")
 with right:
-    st.subheader("First-attempt failure rate by time of day (%)")
+    st.subheader("First-attempt Failure Rate by Time of Day (%)")
     st.line_chart(by_time, x="time_band", y=["all_failures_pct", "not_home_pct"])
 
-st.subheader("Average customer lifetime value by customer type")
+st.subheader("Average Customer Monthly Spend by Customer Type")
 st.bar_chart(clv, x="customer_type", y="avg_lifetime_value")
 
 st.header("Recommendations")
