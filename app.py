@@ -63,21 +63,19 @@ redelivery = run(f"""
 # ---------- query 2.4: first-attempt failure rate by time of day ----------
 # The "1:", "2:" prefixes keep the time bands in order on the x-axis.
 by_time = run(f"""
-     SELECT CASE
-             WHEN CAST(strftime('%H', attempt_ts) AS INTEGER) < 11 THEN '1: Morning (<11)'
-             WHEN CAST(strftime('%H', attempt_ts) AS INTEGER) < 14 THEN '2: Midday (11-14)'
-             WHEN CAST(strftime('%H', attempt_ts) AS INTEGER) < 17 THEN '3: Afternoon (14-17)'
+    SELECT CASE
+             WHEN hour(attempt_ts) < 11 THEN '1: Morning (<11)'
+             WHEN hour(attempt_ts) < 14 THEN '2: Midday (11-14)'
+             WHEN hour(attempt_ts) < 17 THEN '3: Afternoon (14-17)'
              ELSE '4: Evening (17+)'
            END AS time_band,
-           CAST(strftime('%H', attempt_ts) AS INTEGER) AS hour_of_day,
            COUNT(*) AS first_attempts,
-           ROUND(100.0 * AVG(CASE WHEN status = 'failed' THEN 1 ELSE 0 END), 2) AS fail_rate_p,
-           ROUND(100.0 * AVG(CASE WHEN failure_reason = 'not_home' THEN 1 ELSE 0 END), 2) AS not_home_p
+           ROUND(100.0 * AVG(CASE WHEN status = 'failed' THEN 1 ELSE 0 END), 2) AS all_failures_pct,
+           ROUND(100.0 * AVG(CASE WHEN failure_reason = 'not_home' THEN 1 ELSE 0 END), 2) AS not_home_pct
     FROM '{ATTEMPTS}'
     WHERE attempt_number = 1
-    GROUP BY time_band, hour_of_day
-    HAVING COUNT(*) >= 40
-    ORDER BY time_band, hour_of_day
+    GROUP BY time_band
+    ORDER BY time_band
 """)
 
 # ---------- customer monthly value by customer type (Caroline's query) ----------
