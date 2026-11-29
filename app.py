@@ -200,7 +200,7 @@ top_chart = (
     )
 )
 st.altair_chart(top_chart, use_container_width=True)
-st.caption("Customers are ranked within each type by total value (rank 1 is on the left). Hover a bar to see the customer ID.")
+st.caption("Customers are ranked within each type by total value (Rank 1-10, left to right). Hover a bar to see each customer's corresponding stats.")
 show_data(top_customers, "top10_customers_by_type.csv")
 
 st.header("Recommendations")
