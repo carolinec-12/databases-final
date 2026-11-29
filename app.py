@@ -1,6 +1,7 @@
 import duckdb
 import pandas as pd
 import streamlit as st
+import altair as alt
 
 st.set_page_config(page_title="Group 8 - Last-Mile Delivery Dashboard", layout="wide")
 st.title("Last-Mile Delivery: Where Deliveries Fail and Who Spends")
