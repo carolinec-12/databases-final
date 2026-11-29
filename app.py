@@ -183,15 +183,15 @@ show_data(clv, "monthly_spend_by_customer_type.csv")
 st.header("Recommendations")
 st.markdown(
     """
-1. **Focus failure reduction on same-day delivery.** Because same-day deliveries make up the largest percentage of packages requiring redelivery attempts,
+1. **Focus failure reduction on same-day delivery:** Because same-day deliveries make up the largest percentage of packages requiring redelivery attempts,
 focus on reducing failed attempts for same-day deliveries, looking into what specific route and driver variables might be impacting the success rate
 for this service level specifically.
-2. **Stabilize failure rates in the later half of the day.** Due to the erratic nature of failure rates in the second half of the day compared to the first,
+2. **Stabilize failure rates in the later half of the day:** Due to the erratic nature of failure rates in the second half of the day compared to the first,
 direct more resources (i.e. drivers) to deliveries in the later half of the day and establish stricter delivery procedures during this time
 with an aim of stabilizing failure rates.
-3. **Prioritize the Business customer segment.** Target sales from customers in the Business segment, who consistently exhibit
+3. **Prioritize the Business customer segment:** Target sales from customers in the Business segment, who consistently exhibit
 higher total spend and purchase frequency than Residential customers.
-4. **Minimize delays in Depots 3 and 5.** 9 out of 10 of the most delayed drivers come from Depots 3 and 5,
+4. **Minimize delays in Depots 3 and 5:** 9 out of 10 of the most delayed drivers come from Depots 3 and 5,
 indicating a need to optimize delivery speed for packages coming from those depots specifically.
 """
 )
