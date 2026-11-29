@@ -78,7 +78,7 @@ by_time = run(f"""
     ORDER BY time_band
 """)
 
-# ---------- customer lifetime value by customer type (Caroline's query) ----------
+# ---------- customer monthly value by customer type (Caroline's query) ----------
 # Per-customer total value (average purchase value x purchase frequency), then averaged by customer type.
 clv = run(f"""
     WITH customer_stats AS (
@@ -93,7 +93,7 @@ clv = run(f"""
     )
     SELECT customer_type,
            COUNT(*) AS customers,
-           ROUND(AVG(total_value), 2) AS avg_lifetime_value
+           ROUND(AVG(total_value), 2) AS avg_monthly_spend
     FROM customer_stats
     GROUP BY customer_type
     ORDER BY customer_type
@@ -109,7 +109,7 @@ with right:
     st.line_chart(by_time, x="time_band", y=["all_failures_pct", "not_home_pct"])
 
 st.subheader("Average Customer Monthly Spend by Customer Type")
-st.bar_chart(clv, x="customer_type", y="avg_lifetime_value")
+st.bar_chart(clv, x="customer_type", y="avg_monthly_spend")
 
 st.header("Recommendations")
 st.markdown(
@@ -120,8 +120,7 @@ st.markdown(
 2. **Don't rely on rescheduling by time of day.** Failure and not-home rates are about
    the same in every time band, so shifting delivery windows is unlikely to help. Look at
    route-level and depot-level causes instead.
-3. **Treat business and residential customers as equally valuable.** Average lifetime
-   value per customer is comparable across types, so retention and service efforts
+3. **Treat business and residential customers as equally valuable.** Average montly spend per customer is comparable across types, so retention and service efforts
    should not favor one type over the other.
 """
 )
