@@ -191,5 +191,7 @@ direct more resources (i.e. drivers) to deliveries in the later half of the day 
 with an aim of stabilizing failure rates.
 3. **Prioritize the Business customer segment.** Target sales from customers in the Business segment, who consistently exhibit
 higher total spend and purchase frequency than Residential customers.
+4. **Minimize delays in Depots 3 and 5.** 9 out of 10 of the most delayed drivers come from Depots 3 and 5,
+indicating a need to optimize delivery speed for packages coming from those depots specifically.
 """
 )
