@@ -106,7 +106,7 @@ with left:
     st.bar_chart(redelivery, x="service_level", y="redelivery_pct")
 with right:
     st.subheader("First-attempt Failure Rate by Time of Day (%)")
-    st.line_chart(by_time, x="hour_of_day", y=["all_failures_pct", "not_home_pct"])
+    st.line_chart(by_time, x="time_band", y=["all_failures_pct", "not_home_pct"])
 
 st.subheader("Average Customer Monthly Spend by Customer Type")
 st.bar_chart(clv, x="customer_type", y="avg_monthly_spend")
