@@ -116,13 +116,13 @@ st.bar_chart(clv, x="customer_type", y="avg_monthly_spend")
 st.header("Recommendations")
 st.markdown(
     """
-1. **Focus failure reduction on same-day delivery.** Same-day packages need a second
-   attempt far more often than next-day or standard packages, so fixing same-day
-   failures removes the most redeliveries.
-2. **Don't rely on rescheduling by time of day.** Failure and not-home rates are about
-   the same in every time band, so shifting delivery windows is unlikely to help. Look at
-   route-level and depot-level causes instead.
-3. **Treat business and residential customers as equally valuable.** Average montly spend per customer is comparable across types, so retention and service efforts
-   should not favor one type over the other.
+1. **Focus failure reduction on same-day delivery.** Because same-day deliveries make up the largest percentage of packages requiring redelivery attempts,
+focus on reducing failed attempts for same-day deliveries, looking into what specific route and driver variables might be impacting the success rate
+for this service level specifically.
+2. **Stabilize failure rates in the later half of the day.** Due to the erratic nature of failure rates in the second half of the day compared to the first,
+direct more resources (i.e. drivers) to deliveries in the later half of the day and establish stricter delivery procedures during this time
+with an aim of stabilizing failure rates.
+3. **Prioritize the Business customer segment.** Target sales from customers in the Business segment, who consistently exhibit
+higher total spend and purchase frequency than Residential customers.
 """
 )
