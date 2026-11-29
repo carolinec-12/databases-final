@@ -83,16 +83,10 @@ total_packages = run(f"""
     WHERE {FILTER}
 """)["n"].iloc[0]
 
-# Overall failure rate with no filters, so the headline can show how the selection compares (new)
-overall_failure_rate = run(f"""
-    SELECT ROUND(100.0 * AVG(CASE WHEN status = 'failed' THEN 1 ELSE 0 END), 2) AS fail_rate
-    FROM '{ATTEMPTS}'
-    WHERE attempt_number = 1
-""")["fail_rate"].iloc[0]
+
 
 c1, c2, c3 = st.columns(3)
-c1.metric("Total failure rate (first attempts)", f"{failure_rate:.2f}%",
-          delta=f"{failure_rate - overall_failure_rate:+.2f} pts vs. all packages", delta_color="inverse")
+c1.metric("Total failure rate (first attempts)", f"{failure_rate:.2f}%")
 c2.metric("Average customer spend", f"${avg_spend:,.2f}")
 c3.metric("Total packages listed", f"{int(total_packages):,}")
 
