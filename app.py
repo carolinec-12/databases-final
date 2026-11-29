@@ -202,7 +202,9 @@ st.altair_chart(top_chart, use_container_width=True)
 st.caption("Customers are ranked within each type by total value (rank 1 is on the left). Hover a bar to see the customer ID.")
 show_data(top_customers, "top10_customers_by_type.csv")
 
-"""
+st.header("Recommendations")
+st.markdown(
+    """
 1. **Focus failure reduction on same-day delivery:** Because same-day deliveries make up the largest percentage of packages requiring redelivery attempts,
 focus on reducing failed attempts for same-day deliveries, looking into what specific route and driver variables might be impacting the success rate
 for this service level specifically.
