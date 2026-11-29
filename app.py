@@ -137,8 +137,8 @@ by_hour = run(f"""
 """)
 
 # ---------- customer monthly value by customer type (Caroline's query) ----------
-# Per-customer total value (average purchase value x purchase frequency), then averaged by customer type.
-clv = run(f"""
+# Rank customers within each type by total value, keep the top 10, and show each one's average purchase value.
+top_customers = run(f"""
     WITH customer_stats AS (
         SELECT p.customer_id,
                c.customer_type,
@@ -149,13 +149,21 @@ clv = run(f"""
         JOIN '{CUSTOMERS}' c ON p.customer_id = c.customer_id
         WHERE {FILTER}
         GROUP BY p.customer_id, c.customer_type
+    ),
+    ranked AS (
+        SELECT *,
+               ROW_NUMBER() OVER (PARTITION BY customer_type ORDER BY total_value DESC) AS rank_in_type
+        FROM customer_stats
     )
     SELECT customer_type,
-           COUNT(*) AS customers,
-           ROUND(AVG(total_value), 2) AS avg_monthly_spend
-    FROM customer_stats
-    GROUP BY customer_type
-    ORDER BY customer_type
+           rank_in_type,
+           customer_id,
+           ROUND(average_purchase_value, 2) AS average_purchase_value,
+           purchase_frequency,
+           ROUND(total_value, 2) AS total_value
+    FROM ranked
+    WHERE rank_in_type <= 10
+    ORDER BY customer_type, rank_in_type
 """)
 
 # ---------- charts ----------
@@ -177,11 +185,22 @@ with right:
             st.line_chart(by_hour, x="hour_of_day", y=["all_failures_pct", "not_home_pct"])
         show_data(by_hour, "failure_rate_by_hour.csv")
 
-st.subheader("Average Customer Monthly Spend by Customer Type")
-st.bar_chart(clv, x="customer_type", y="avg_monthly_spend")
-show_data(clv, "monthly_spend_by_customer_type.csv")
-st.header("Recommendations")
-st.markdown(
+st.subheader("Average Purchase Value of the Top 10 Customers in Each Customer Type")
+top_chart = (
+    alt.Chart(top_customers)
+    .mark_bar()
+    .encode(
+        x=alt.X("customer_type:N", title="Customer type", axis=alt.Axis(labelAngle=0)),
+        xOffset=alt.XOffset("rank_in_type:O"),          # puts the 10 bars side by side within each type
+        y=alt.Y("average_purchase_value:Q", title="Average purchase value ($)"),
+        color=alt.Color("customer_type:N", legend=None),
+        tooltip=["customer_type", "rank_in_type", "customer_id",
+                 "average_purchase_value", "purchase_frequency", "total_value"],
+    )
+)
+st.altair_chart(top_chart, use_container_width=True)
+st.caption("Customers are ranked within each type by total value (rank 1 is on the left). Hover a bar to see the customer ID.")
+show_data(top_customers, "top10_customers_by_type.csv")
     """
 1. **Focus failure reduction on same-day delivery:** Because same-day deliveries make up the largest percentage of packages requiring redelivery attempts,
 focus on reducing failed attempts for same-day deliveries, looking into what specific route and driver variables might be impacting the success rate
